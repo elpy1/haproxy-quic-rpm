@@ -149,6 +149,10 @@ echo "show info" | socat - UNIX-CONNECT:/run/haproxy/admin.sock
 ```
 
 ### Configuring haproxy
+
+> [!IMPORTANT]
+> **Allow inbound UDP traffic on port 443** through your firewall for HTTP/3 (QUIC). 
+
 To enable HTTP/3, update `/etc/haproxy/haproxy.cfg`:
 ```
 frontend default-https
@@ -174,8 +178,6 @@ backend default-http
 ```
 For explicit TLS cipher and protocol policy, set it in your own frontend/backend configuration rather than relying on the packaged baseline. The [Mozilla SSL Configuration Generator](https://ssl-config.mozilla.org/) is a good starting point for haproxy-specific TLS settings, but you should validate the result against client-compatibility.
 
-**NOTE**: Remember to update your firewall to allow UDP traffic on port 443!!
-
 To reload haproxy configuration:
 ```
 systemctl reload haproxy
@@ -194,28 +196,10 @@ AWS-LC versions are recorded exactly as upstream tags them, without the leading 
 Starting with AWS-LC `5.0.0`, upstream documents that AWS-LC does not use Semantic Versioning: mainline releases use major/minor increments, and a mainline major bump means an LTS branch was cut rather than necessarily indicating an API or ABI break.
 Patch versions are reserved for FIPS branches.
 
-Examples:
-- `haproxy-quic-3.2.19-2.aws_lc.5.0.0.el9`
-- `haproxy-quic-3.2.20-1.aws_lc.5.1.0.el9`
-- `haproxy-quic-3.2.20-2.aws_lc.5.1.0.el9`
-- `haproxy-quic-3.2.21-1.aws_lc.5.1.0.el9`
-- `haproxy-quic-3.2.21-2.aws_lc.5.2.0.el9`
-- `haproxy-quic-3.2.21-3.aws_lc.5.3.0.el9`
-- `haproxy-quic-3.2.21-4.aws_lc.5.4.0.el9`
-- `haproxy-quic-3.2.22-1.aws_lc.5.5.0.el9`
-- `haproxy-quic-3.2.23-1.aws_lc.5.8.0.el9`
-- `haproxy-quic-3.2.23-2.aws_lc.5.9.0.el9`
-- `haproxy-quic-3.2.25-1.aws_lc.5.10.0.el9`
-- `haproxy-quic-3.2.25-2.aws_lc.5.11.0.el9`
-- `haproxy-quic-3.2.26-1.aws_lc.5.11.0.el9`
-- `haproxy-quic-3.2.26-2.aws_lc.5.12.0.el9`
-- `haproxy-quic-3.2.26-3.aws_lc.5.14.0.el9`
-- `haproxy-quic-3.2.27-1.aws_lc.5.15.0.el9`
-- `haproxy-quic-3.2.28-1.aws_lc.5.15.0.el9`
-- `haproxy-quic-3.2.28-2.aws_lc.5.16.0.el9`
-- `haproxy-quic-3.2.28-3.aws_lc.5.17.0.el9`
-- `haproxy-quic-3.2.28-4.aws_lc.5.18.0.el9`
-- `haproxy-quic-3.2.29-1.aws_lc.5.18.0.el9`
-- `haproxy-quic-3.2.29-2.aws_lc.5.19.0.el9`
+| Example RPM | Release number |
+| --- | --- |
+| `haproxy-quic-3.2.28-4.aws_lc.5.18.0.el9` | Fourth release for HAProxy 3.2.28 |
+| `haproxy-quic-3.2.29-1.aws_lc.5.18.0.el9` | Resets to 1 for HAProxy 3.2.29 |
+| `haproxy-quic-3.2.29-2.aws_lc.5.19.0.el9` | Increases to 2 for the AWS-LC 5.19.0 update |
 
 Reset `PACKAGE_RELEASE` to `1` when `HAPROXY_VERSION` changes. While `HAPROXY_VERSION` stays the same, the leading `PACKAGE_RELEASE` value must keep increasing.
